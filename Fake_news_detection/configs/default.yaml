@@ -1,0 +1,40 @@
+data:
+  dataset_path: data/raw/news.csv
+  text_column: text
+  title_column: title
+  label_column: label
+  text_column_candidates: [text, content, article, body, news_text, news_content]
+  title_column_candidates: [title, headline, news_title]
+  label_column_candidates: [label, class, target, is_fake, fake, category]
+  validation_size: 0.1
+  test_size: 0.2
+  random_state: 42
+  max_text_length: 512
+  lowercase: true
+  remove_urls: true
+  remove_mentions: false
+  normalize_whitespace: true
+
+baseline:
+  max_features: 25000
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+
+transformer:
+  model_name: bert-base-uncased
+  max_length: 256
+  dropout: 0.1
+  freeze_encoder: false
+
+training:
+  output_dir: outputs
+  batch_size: 8
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  epochs: 3
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  early_stopping_patience: 2
+  use_fp16: false
